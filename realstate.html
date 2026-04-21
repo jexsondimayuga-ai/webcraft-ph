@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Real Estate Demo | WebCraft PH</title>
+  <style>
+    *{margin:0;padding:0;box-sizing:border-box;}
+    body{font-family:Arial,sans-serif;background:#f8fafc;color:#0f172a;line-height:1.6;}
+    nav{background:#fff;padding:14px 20px;position:sticky;top:0;box-shadow:0 2px 10px rgba(0,0,0,.06);}
+    .wrap{max-width:1100px;margin:auto;}
+    .navflex{display:flex;justify-content:space-between;align-items:center;}
+    .logo{font-size:26px;font-weight:800;color:#0ea5e9;}
+    .logo span{color:#f59e0b;}
+    nav a{text-decoration:none;color:#334155;margin-left:18px;font-weight:600;}
+    .hero{background:linear-gradient(135deg,#111827,#0ea5e9);color:#fff;padding:90px 20px;text-align:center;}
+    .badge{display:inline-block;background:#dbeafe;color:#1d4ed8;padding:6px 10px;border-radius:999px;font-size:14px;font-weight:700;margin-bottom:12px;}
+    .btn{display:inline-block;background:#fff;color:#0ea5e9;padding:12px 22px;border-radius:10px;text-decoration:none;font-weight:700;margin:6px;}
+    .btn-dark{background:#0f172a;color:#fff;}
+    .section{padding:60px 20px;}
+    .center{text-align:center;}
+    .muted{color:#64748b;}
+    .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px;}
+    .card{background:#fff;padding:24px;border-radius:18px;box-shadow:0 8px 24px rgba(15,23,42,.08);}
+    .price{font-size:30px;font-weight:800;color:#0ea5e9;}
+    .cta{background:#0f172a;color:#fff;padding:40px;border-radius:24px;}
+    .cta input,.cta textarea{width:100%;padding:12px;border:none;border-radius:10px;margin:8px 0;}
+    .cta button{background:#f59e0b;color:#fff;border:none;padding:12px 18px;border-radius:10px;font-weight:700;cursor:pointer;}
+    footer{background:#020617;color:#fff;text-align:center;padding:22px;}
+    @media(max-width:700px){.navflex{flex-direction:column;gap:10px;}}
+  </style>
+</head>
+<body>
+  <nav>
+    <div class="wrap navflex">
+      <div class="logo">WebCraft <span>PH</span></div>
+      <div>
+        <a href="index.html">Home</a>
+        <a href="#listings">Listings</a>
+        <a href="#benefits">Benefits</a>
+        <a href="#contact">Contact</a>
+      </div>
+    </div>
+  </nav>
+
+  <section class="hero">
+    <div class="wrap">
+      <div class="badge">High-Converting Website Demo for Realtors</div>
+      <h1>Find Your Dream Property Today</h1>
+      <p>Modern real estate landing page built to generate leads and showcase listings.</p>
+      <br>
+      <a href="#contact" class="btn">Request Viewing</a>
+      <a href="index.html" class="btn btn-dark">Back to WebCraft PH</a>
+    </div>
+  </section>
+
+  <section class="section" id="listings">
+    <div class="wrap">
+      <div class="center">
+        <h2>Featured Properties</h2>
+        <p class="muted">Beautiful homes and investment opportunities.</p>
+      </div>
+      <br>
+      <div class="grid">
+        <div class="card"><h3>Modern Condo</h3><p class="price">₱3.5M</p><p class="muted">2 Bed • 1 Bath • City View</p></div>
+        <div class="card"><h3>Family House</h3><p class="price">₱8.9M</p><p class="muted">4 Bed • 3 Bath • Garage</p></div>
+        <div class="card"><h3>Commercial Lot</h3><p class="price">₱12M</p><p class="muted">Prime location for business.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="benefits" style="background:#eef6ff;">
+    <div class="wrap">
+      <div class="center"><h2>Why Work With Us</h2></div>
+      <br>
+      <div class="grid">
+        <div class="card">Trusted Agents</div>
+        <div class="card">Prime Listings</div>
+        <div class="card">Fast Response</div>
+        <div class="card">Smooth Transactions</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="contact">
+    <div class="wrap cta">
+      <h2>Inquire About a Property</h2>
+      <p>Send us your preferred property type and budget.</p>
+      <br>
+
+    <form id="contact-form">
+     <input type="text" name="from_name" placeholder="Your Name" required>
+     <input type="email" name="from_email" placeholder="Email Address" required>
+    <textarea name="message" rows="5" placeholder="Property type / budget / preferred area"></textarea>
+    <button type="submit">Send Inquiry</button>
+    </form>
+
+      <p id="msg" style="margin-top:10px;color:#fde68a;font-weight:700;"></p>
+    </div>
+  </section>
+
+  <footer>
+    © 2026 WebCraft PH Real Estate Demo
+  </footer>
+
+<script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+
+<script>
+emailjs.init("caHZ_4HVf_lZ0uygs");
+
+document.getElementById("contact-form").addEventListener("submit", function(e){
+  e.preventDefault();
+
+  emailjs.sendForm(
+    "service_wh0pzrv",
+    "template_k97d10f",
+    this
+  ).then(function(){
+      document.getElementById("msg").innerText = "Property inquiry sent successfully!";
+    }, function(error){
+      document.getElementById("msg").innerText = "Failed to send inquiry.";
+      console.log(error);
+    });
+
+  this.reset();
+});
+</script>
+
+</body>
+</html>
